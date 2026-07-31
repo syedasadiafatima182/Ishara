@@ -6,7 +6,7 @@ import numpy as np
 def count_fingers(hand_landmarks, hand_label="Right"):
     """
     Counts raised fingers for a single hand based on MediaPipe 2D landmark coordinates.
-    
+    q
     Landmark Indices:
       Thumb: 4 (Tip), 3 (IP), 2 (MCP)
       Index: 8 (Tip), 6 (PIP)
