@@ -1,2 +1,21 @@
+# Virtual Environment
 .venv/
+venv/
+env/
+
+# Python Cache
 __pycache__/
+*.py[cod]
+*$py.class
+
+# IDE & Editor Settings
+.vscode/
+.idea/
+
+# OS Specific
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Logs & Temporary files
+*.log
