@@ -1,3 +1,6 @@
+
+
+
 <div align="center">
   <img src="assets/ishara.jpg" alt="Ishara Logo" width="110" />
   <h1>Ishara — Authentic Indian Sign Language (ISL) Platform</h1>
@@ -13,7 +16,8 @@
 
 ## See Ishara in Action
 
-PASTE_YOUR_SCREEN_RECORDING_HERE
+https://github.com/user-attachments/assets/a3e23276-773c-4f6c-b7e2-18d08a737889
+
 
 ---
 
