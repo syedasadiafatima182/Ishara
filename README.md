@@ -1,42 +1,67 @@
-# 🤟 Ishara — Authentic Indian Sign Language (ISL) Platform
+<div align="center">
+  <img src="assets/ishara.jpg" alt="Ishara Logo" width="110" />
+  <h1>Ishara — Authentic Indian Sign Language (ISL) Platform</h1>
+  <p><strong>Real-time, two-way Indian Sign Language translation and interactive webcam learning built with Python.</strong></p>
 
-Ishara is an AI-powered assistive communication platform bridging the communication divide between the Deaf/Hard-of-Hearing community and non-signers using authentic Indian Sign Language (ISL).
-
-Unlike standard American Sign Language (ASL) models which rely mostly on single-handed gestures, Ishara natively implements **two-handed 3D spatial geometry** and **dynamic real-time fingerspelling fallback**.
-
----
-
-## 🌟 Core Panels
-
-### 1. Understand Them (ISL to Speech)
-* **Real-Time 3D Landmark Tracking:** Dual-hand spatial analysis powered by MediaPipe and OpenCV.
-* **Calibrated Hold & Release Logic:** Incorporates a 1.35s steady-hold duration and a hand-release requirement to eliminate accidental double-detections.
-* **Text-to-Speech (TTS):** Offline speech synthesis via `pyttsx3` with an intuitive 3-finger gesture trigger to vocalize compiled sentences.
-
-### 2. Help Them Understand You (Speech to ISL Signs)
-* **Speech Recognition Engine:** Speech-to-text pipeline utilizing Google Speech API configured for Indian English (`en-IN`).
-* **Whitelisted Video Playback:** Seamless display of authentic human ISL recorded video clips with automatic letterbox cropping.
-* **Universal Fingerspelling Dictation:** Spells out unrecorded words letter-by-letter using authentic ISL alphabet reference charts (`letters/`).
-
-### 3. Learn Sign Language (Interactive Practice)
-* **Flashcard Memorization:** Visual cues and reference demonstrations for key ISL signs.
-* **Real-Time Vision Quiz:** Computer vision feedback validating your gesture accuracy with persistent session scoring.
-* **Dynamic Assist:** Context-aware hints if a gesture is not matched within a set timeframe.
+  ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+  ![Flet](https://img.shields.io/badge/UI-Flet-C82878)
+  ![MediaPipe](https://img.shields.io/badge/Vision-MediaPipe_3D-0097A7)
+  ![OpenCV](https://img.shields.io/badge/CV-OpenCV-5C3EE8?logo=opencv&logoColor=white)
+</div>
 
 ---
 
-## 🛠️ Tech Stack
+## See Ishara in Action
 
-* **GUI Framework:** [Flet](https://flet.dev/) (Flutter-powered asynchronous Python UI)
-* **Computer Vision:** OpenCV, MediaPipe Hands
-* **Speech & Audio:** SpeechRecognition, pyttsx3, PyAudio
-* **Language:** Python 3.12+
+PASTE_YOUR_SCREEN_RECORDING_HERE
 
 ---
 
-## 🚀 Setup & Installation
+## The Idea Behind Ishara: Closing the Communication Loop
 
-### 1. Clone the Repository
-```bash
-git clone [https://github.com/syedasadiafatima182/Ishara.git](https://github.com/syedasadiafatima182/Ishara.git)
-cd Ishara
+Most sign-language tools only translate in one direction. **Ishara** is designed around **three connected panels** so a Deaf/Hard-of-Hearing signer and a non-signer can hold a complete conversation—and learn from each other—on one screen:
+
+### 1. Understand Them *(Live ISL → Speech)*
+* **Real-Time 3D Detection:** Uses your webcam to track two hands (21 landmarks each) and head nods (`FaceMesh`) to recognize **14 authentic ISL signs** live—no cloud delay.
+* **Paged Karaoke Speech:** Groups recognized words into clean 6-word pages and highlights each word as Windows Text-to-Speech reads the sentence aloud.
+* **Built-In Cheat Sheet:** Includes a toggleable side drawer showing animated GIF guides for every detectable sign.
+
+### 2. Help Them Understand You *(Speech & Text → ISL)*
+* **Voice & Text Translation:** Listens to spoken English through your microphone or reads typed sentences, matching common phrases (*How Are You*, *Good Morning*, *Thank You*, *I Am Fine*).
+* **Automatic Fingerspelling Fallback:** Plays full ISL word demonstrations from the `assets/` library and automatically switches to letter-by-letter (`A–Z`) ISL fingerspelling for names or unmapped words.
+
+### 3. Learn Sign Language *(Guided Webcam Practice)*
+* **Study-Then-Test Loop:** Review the visual sign card first, then click **"I've Got It — Test Me!"** to perform the sign live on camera for instant verification.
+* **Progress & Celebration:** Tracks mastery across all 14 signs (`Mastered: 14 / 14`), keeps an active streak counter, offers hints if you get stuck, and triggers a confetti celebration when you complete the set.
+
+---
+
+## Live-Detectable ISL Vocabulary (14 Signs)
+
+| Detection Type | Signs Supported | How Ishara Recognizes It |
+| :--- | :--- | :--- |
+| **Static & Pointing** | `HELLO`, `HELP`, `THANK YOU`, `GOOD`, `BAD`, `ME`, `YOU`, `I AM FINE` | Palm-scale normalized 3D hand geometry with a live hold-progress confirmation bar |
+| **Motion & Trajectory** | `BYE`, `NO`, `WELCOME`, `SORRY`, `WHAT` | Multi-frame motion tracking for directional waves, circular chest sweeps, and reversals |
+| **Hand + Head Fusion** | `YES` | Vertical closed-fist movement **or** holding a steady closed fist while nodding your head |
+
+---
+
+## How to Run Ishara Locally
+
+1. **Clone the repository and open the folder:**
+   ```bash
+   git clone [https://github.com/syedasadiafatima182/Ishara.git](https://github.com/syedasadiafatima182/Ishara.git)
+   cd Ishara
+   ```
+
+2. **Create a virtual environment and install dependencies:**
+   ```bash
+   python -m venv .venv
+   .venv\Scripts\activate
+   pip install -r requirements.txt
+   ```
+
+3. **Launch the app:**
+   ```bash
+   python main.py
+   ```
