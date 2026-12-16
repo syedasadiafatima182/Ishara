@@ -54,7 +54,7 @@ Most sign-language tools only translate in one direction. **Ishara** is designed
 
 1. **Clone the repository and open the folder:**
    ```bash
-   git clone [https://github.com/syedasadiafatima182/Ishara.git](https://github.com/syedasadiafatima182/Ishara.git)
+   git clone https://github.com/syedasadiafatima182/Ishara.git
    cd Ishara
    ```
 
